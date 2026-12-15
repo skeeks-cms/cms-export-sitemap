@@ -142,6 +142,11 @@ class ExportSitemapHandler extends ExportHandler
 
             ['site_id', 'string'],
             ['sitemaps_dir', 'string'],
+            ['sitemaps_dir', function ($attribute) {
+                if (($error = \skeeks\cms\export\helpers\ExportPath::error($this->{$attribute}, true)) !== null) {
+                    $this->addError($attribute, $error);
+                }
+            }],
 
             ['max_urlsets', 'integer'],
             ['min_date', 'integer'],
@@ -475,7 +480,8 @@ class ExportSitemapHandler extends ExportHandler
      */
     public function getRootSitemapsDir()
     {
-        return \Yii::getAlias($this->alias.$this->sitemaps_dir);
+        // inside the base folder only, as the export file itself (cms-export, ExportPath)
+        return \skeeks\cms\export\helpers\ExportPath::resolve($this->alias, $this->sitemaps_dir, true);
     }
     /**
      * @param $model
