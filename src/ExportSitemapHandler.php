@@ -143,7 +143,7 @@ class ExportSitemapHandler extends ExportHandler
             ['site_id', 'string'],
             ['sitemaps_dir', 'string'],
             ['sitemaps_dir', function ($attribute) {
-                if (($error = \skeeks\cms\export\helpers\ExportPath::error($this->{$attribute}, true)) !== null) {
+                if (($error = \skeeks\cms\export\helpers\ExportPath::error($this->{$attribute}, true, $this->alias)) !== null) {
                     $this->addError($attribute, $error);
                 }
             }],
@@ -444,7 +444,7 @@ class ExportSitemapHandler extends ExportHandler
      */
     protected function generateSitemapFile($sitemapFileName, $data)
     {
-        $rootFilePath = $this->rootSitemapsDir."/".$sitemapFileName;
+        $rootFilePath = \skeeks\cms\export\helpers\ExportPath::resolve($this->rootSitemapsDir, '/' . $sitemapFileName);
         $rootFilePath = FileHelper::normalizePath($rootFilePath);
 
         //Создание дирректории
